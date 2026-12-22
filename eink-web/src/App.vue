@@ -1,11 +1,32 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import Dashboard from './Dashboard.vue';
+import Login from './Login.vue';
+import NotFound from './NotFound.vue'
+import { getToken } from './github.ts';
+import { ref, computed, type Component } from 'vue'
+
+const routes: Record<string, Component> = {
+  '/': Dashboard,
+  '/dashboard': Dashboard,
+  '/login': Login
+}
+
+const currentPath = ref(window.location.hash)
+
+window.addEventListener('hashchange', () => {
+  currentPath.value = window.location.hash
+})
+
+const currentView = computed(() => {
+  return routes[currentPath.value.slice(1) || '/'] || NotFound
+})
+
+const token = getToken()
+console.log(token)
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <component :is="currentView"></component>
 </template>
 
 <style scoped></style>
