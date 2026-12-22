@@ -5,6 +5,9 @@ import NotFound from './NotFound.vue'
 import { getToken } from './github.ts';
 import { ref, computed, type Component } from 'vue'
 
+const token = getToken()
+console.log(token)
+
 const routes: Record<string, Component> = {
   '/': Dashboard,
   '/dashboard': Dashboard,
@@ -17,12 +20,12 @@ window.addEventListener('hashchange', () => {
   currentPath.value = window.location.hash
 })
 
-const currentView = computed(() => {
+let currentView = computed(() => {
+  if (token === '') { return Login }
   return routes[currentPath.value.slice(1) || '/'] || NotFound
 })
 
-const token = getToken()
-console.log(token)
+
 </script>
 
 <template>
