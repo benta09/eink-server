@@ -1,10 +1,16 @@
 <script setup lang="ts">
-    import { clearToken } from './github';
+    import { clearToken, getCurrentImageName } from './github';
     
     function logout() {
         clearToken()
         window.location.href = "/eink-server/"
     }
+
+    async function loadCurrentImage() {
+        const currentImgName = await getCurrentImageName()
+        
+    }
+    loadCurrentImage()
 </script>
 
 <template>
@@ -12,7 +18,7 @@
         <v-main>
             <v-row>
                 <v-col cols="12" class="d-flex justify-center position-relative">
-                    <h2 class="text-headline-large">E-Ink Dashboard</h2>
+                    <h2 class="text-headline-large">Dashboard</h2>
                     <v-btn 
                         class="right-0 position-absolute mr-5 mt-5"
                         icon="mdi-logout"
@@ -25,7 +31,21 @@
                 class="mx-4"
                 gradient
                 :thickness="2"
-            >🟢 Online</v-divider>
+            >♥️</v-divider>
+            <v-row class="mt-4">
+                <v-col cols="12" class="d-flex flex-column align-center">
+                <p class="text-body-large font-weight-bold mb-1">Current Image</p>
+                <v-img
+                    src="https://s2.qwant.com/thumbr/474x790/5/2/6a7b7c3cce3db6f411ac030c056f60058957b930d640d41f9c281d4c5fc718/OIP.Xz2IE0yMq7c-6DTGWZ5PnQHaMW.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.Xz2IE0yMq7c-6DTGWZ5PnQHaMW%3Fpid%3DApi&q=0&b=1&p=0&a=0"
+                    :aspect-ratio="480 / 800"
+                    width="100%"
+                    max-width="480"
+                    max-height="800"
+                    class="mx-auto"
+                    cover
+                />           
+                </v-col>
+            </v-row>
         </v-main>
     </v-app>
 </template>

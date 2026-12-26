@@ -70,3 +70,15 @@ export async function uploadBinFile(path: string, uint8Bytes: Uint8Array, messag
 
   return res.json()
 }
+
+export async function getCurrentImageName(): Promise<string> {
+  const token = getToken()
+  const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/current.txt`, {
+    headers: {
+      ...headers(token),
+      Accept: 'application/vnd.github.raw+json', // returns plain text instead of base64 JSON
+    },
+  })
+  if (!res.ok) return ''
+  return (await res.text()).trim()
+}
