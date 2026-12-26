@@ -1,8 +1,14 @@
 <script setup lang="ts">
-    import {ref } from 'vue'
+    import { ref } from 'vue'
 
     const show = ref(false)
     const password = ref('')
+    
+    const loading = ref(false)
+    
+    function submitToken() {
+        loading.value = true
+    }
 </script>
 
 <template>
@@ -21,7 +27,11 @@
                         label="Private Token for Image Server"
                         @click:append="show = !show"
                     ></v-text-field>
-                    <v-btn v-if="password">Submit</v-btn>
+                    <v-btn
+                        v-if="password"
+                        :loading="loading"
+                        @click="submitToken"
+                    >Submit</v-btn>
                 </v-col>
             </v-row>
         </v-main>
