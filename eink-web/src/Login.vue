@@ -28,7 +28,7 @@
             <v-row class="d-flex justify-center">
                 <v-col cols="11" md="10" lg="8" class="d-flex flex-column align-center">
                     <h2 class="text-headline-large">Login</h2>
-                    <p class="text-body-large">Enter Token</p>
+                    <p class="text-body-large mt-5">Enter Token</p>
                     <v-text-field
                         autofocus 
                         class="w-100"
@@ -42,6 +42,7 @@
                         @keydown.enter="submitToken"
                     ></v-text-field>
                     <v-btn
+                        class="mt-2"
                         v-if="password"
                         :loading="loading"
                         @click="submitToken"
