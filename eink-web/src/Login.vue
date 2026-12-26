@@ -1,7 +1,11 @@
 <script setup lang="ts"></script>
 
 <template>
-    <h2>Login</h2>
+    <v-app>
+        <v-main>
+            <h2>Login</h2>
+        </v-main>
+    </v-app>
 </template>
 
 <style scoped></style>
