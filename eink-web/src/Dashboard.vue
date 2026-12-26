@@ -33,17 +33,33 @@
                 :thickness="2"
             >♥️</v-divider>
             <v-row class="mt-4">
-                <v-col cols="12" class="d-flex flex-column align-center">
-                <p class="text-body-large font-weight-bold mb-1">Current Image</p>
-                <v-img
-                    src="https://s2.qwant.com/thumbr/474x790/5/2/6a7b7c3cce3db6f411ac030c056f60058957b930d640d41f9c281d4c5fc718/OIP.Xz2IE0yMq7c-6DTGWZ5PnQHaMW.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.Xz2IE0yMq7c-6DTGWZ5PnQHaMW%3Fpid%3DApi&q=0&b=1&p=0&a=0"
-                    :aspect-ratio="480 / 800"
-                    width="100%"
-                    max-width="480"
-                    max-height="800"
-                    class="mx-auto"
-                    cover
-                />           
+                <v-col cols="12">
+                    <div class="mx-auto mb-2" style="width: 30%; min-width: 250px;">
+                        <v-divider variant="dotted" :thickness="4" style=""><span style="text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem;">Current Image</span></v-divider>
+                    </div>
+                    <v-img
+                        src="https://s2.qwant.com/thumbr/474x790/5/2/6a7b7c3cce3db6f411ac030c056f60058957b930d640d41f9c281d4c5fc718/OIP.Xz2IE0yMq7c-6DTGWZ5PnQHaMW.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.Xz2IE0yMq7c-6DTGWZ5PnQHaMW%3Fpid%3DApi&q=0&b=1&p=0&a=0"
+                        :aspect-ratio="480 / 800"
+                        width="100%"
+                        max-width="480"
+                        max-height="800"
+                        class="mx-auto"
+                        cover
+                    />           
+                </v-col>
+            </v-row>
+            <v-row class="mt-4 pb-16">
+                <v-col cols="12" class="d-flex justify-center">
+                    <v-hover v-slot="{ isHovering, props }">
+                        <v-btn 
+                            v-bind="props"
+                            width=50% 
+                            height=4rem 
+                            prepend-icon="mdi-upload"
+                            :elevation="isHovering ? 120 : 2"
+                            :variant="isHovering ? 'outlined' : 'elevated'"
+                        >Upload New Image</v-btn>
+                    </v-hover>
                 </v-col>
             </v-row>
         </v-main>
