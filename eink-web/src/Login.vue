@@ -39,6 +39,7 @@
                         :error-messages="errorMessage"
                         label="Private Token for Image Server"
                         @click:append="show = !show"
+                        @keydown.enter="submitToken"
                     ></v-text-field>
                     <v-btn
                         v-if="password"
