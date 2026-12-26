@@ -1,6 +1,10 @@
 <script setup lang="ts">
     import { clearToken, getCurrentImageName } from './github';
+    import { ref } from 'vue'
     
+    const modalOpen = ref(false)
+    const fileInput = ref<HTMLInputElement | null>(null)
+
     function logout() {
         clearToken()
         window.location.href = "/eink-server/"
@@ -51,6 +55,13 @@
             <v-row class="mt-4 pb-16">
                 <v-col cols="12" class="d-flex justify-center">
                     <v-hover v-slot="{ isHovering, props }">
+                        <input
+                            ref="fileInput"
+                            type="file"
+                            accept="image/*"
+                            class="d-none"
+                            @change="modalOpen = true"
+                        >
                         <v-btn 
                             v-bind="props"
                             width=50% 
@@ -58,8 +69,12 @@
                             prepend-icon="mdi-upload"
                             :elevation="isHovering ? 120 : 2"
                             :variant="isHovering ? 'outlined' : 'elevated'"
+                            @click="fileInput?.click()"
                         >Upload New Image</v-btn>
                     </v-hover>
+                    <v-dialog v-model="modalOpen" max-width="600">
+                        <v-card title="Crop Image"></v-card>
+                    </v-dialog>
                 </v-col>
             </v-row>
         </v-main>
