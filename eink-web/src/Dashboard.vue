@@ -1,9 +1,12 @@
 <script setup lang="ts">
+    import { Cropper } from 'vue-advanced-cropper';
+    import 'vue-advanced-cropper/dist/style.css'
     import { clearToken, getCurrentImageName } from './github';
     import { ref } from 'vue'
     
     const modalOpen = ref(false)
     const fileInput = ref<HTMLInputElement | null>(null)
+    const selectedImageUrl = ref<string | null>(null)
 
     function logout() {
         clearToken()
@@ -14,6 +17,19 @@
         const currentImgName = await getCurrentImageName()
         
     }
+
+    function selectFile(event: Event) {
+        const input = event.target as HTMLInputElement
+        const file = input.files?.[0]
+        if (!file) return
+        if (selectedImageUrl.value) {
+            URL.revokeObjectURL(selectedImageUrl.value)
+        }
+        selectedImageUrl.value = URL.createObjectURL(file)
+        modalOpen.value = true
+        input.value = ''
+    }
+    
     loadCurrentImage()
 </script>
 
@@ -60,7 +76,7 @@
                             type="file"
                             accept="image/*"
                             class="d-none"
-                            @change="modalOpen = true"
+                            @change="selectFile"
                         >
                         <v-btn 
                             v-bind="props"
@@ -73,7 +89,20 @@
                         >Upload New Image</v-btn>
                     </v-hover>
                     <v-dialog v-model="modalOpen" max-width="600">
-                        <v-card title="Crop Image"></v-card>
+                        <v-card title="Crop Image">
+                            <v-card-text>
+                                <cropper
+                                    class="cropper"
+                                    :src="selectedImageUrl"
+                                    :stencil-props="{aspectRatio: 480/800}"
+                                    :canvas="{ width: 480, height: 800 }"
+                                ></cropper>
+                            </v-card-text>
+                            <v-card-actions>
+                                <v-spacer></v-spacer>
+                                <v-btn @click="modalOpen = false">Close</v-btn>
+                            </v-card-actions>
+                        </v-card>
                     </v-dialog>
                 </v-col>
             </v-row>
@@ -81,4 +110,8 @@
     </v-app>
 </template>
 
-<style scoped></style>
+<style scoped>
+    .cropper {
+        height: 800px
+    }
+</style>
