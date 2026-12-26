@@ -18,7 +18,7 @@
         }
         console.log("Valid Token")
         saveToken(password.value)
-        window.location.href='/'
+        window.location.href='/eink-server/'
     }
 </script>
 

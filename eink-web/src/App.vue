@@ -6,7 +6,6 @@ import { getToken } from './github.ts';
 import { ref, computed, type Component } from 'vue'
 
 const token = getToken()
-console.log(token)
 
 const routes: Record<string, Component> = {
   '/': Dashboard,
