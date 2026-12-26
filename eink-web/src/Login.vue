@@ -18,7 +18,7 @@
         }
         console.log("Valid Token")
         saveToken(password.value)
-        window.location.href='/#/dashboard'
+        window.location.href='/'
     }
 </script>
 
