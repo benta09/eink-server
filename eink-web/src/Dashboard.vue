@@ -7,6 +7,7 @@
     const modalOpen = ref(false)
     const fileInput = ref<HTMLInputElement | null>(null)
     const selectedImageUrl = ref<string | null>(null)
+    const cropperRef = ref<InstanceType<typeof Cropper> | null>(null)
 
     function logout() {
         clearToken()
@@ -15,7 +16,6 @@
 
     async function loadCurrentImage() {
         const currentImgName = await getCurrentImageName()
-        
     }
 
     function selectFile(event: Event) {
@@ -28,6 +28,11 @@
         selectedImageUrl.value = URL.createObjectURL(file)
         modalOpen.value = true
         input.value = ''
+    }
+
+    function rotateCropped(degrees: number) {
+        console.log(degrees)
+        cropperRef.value?.rotate(degrees)
     }
     
     loadCurrentImage()
@@ -93,14 +98,30 @@
                             <v-card-text>
                                 <cropper
                                     class="cropper"
+                                    ref="cropperRef"
                                     :src="selectedImageUrl"
                                     :stencil-props="{aspectRatio: 480/800}"
                                     :canvas="{ width: 480, height: 800 }"
                                 ></cropper>
                             </v-card-text>
                             <v-card-actions>
+                                <v-btn 
+                                    class="mb-2 ml-2 mt-0"
+                                    icon="mdi-rotate-left"
+                                    size="x-large"
+                                    density="compact"
+                                    @click="rotateCropped(-90)"
+                                ></v-btn>
+                                <v-btn 
+                                    class="mb-2 ml-0 mt-0"
+                                    icon="mdi-rotate-right"
+                                    size="x-large"
+                                    density="compact"
+                                    @click="rotateCropped(90)"
+                                ></v-btn>
                                 <v-spacer></v-spacer>
-                                <v-btn @click="modalOpen = false">Close</v-btn>
+                                <v-btn color="success" variant="tonal" prepend-icon="mdi-check" size="large">Confirm</v-btn>
+                                <v-btn color="error" variant="tonal" prepend-icon="mdi-close" size="large" @click="modalOpen = false">Close</v-btn>
                             </v-card-actions>
                         </v-card>
                     </v-dialog>
@@ -110,8 +131,4 @@
     </v-app>
 </template>
 
-<style scoped>
-    .cropper {
-        height: 800px
-    }
-</style>
+<style scoped></style>
